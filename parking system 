@@ -1,0 +1,132 @@
+import json
+import os
+
+FILE_NAME = "students.json"
+
+
+def load_students():
+    if os.path.exists(FILE_NAME):
+        with open(FILE_NAME, "r") as file:
+            return json.load(file)
+    return []
+
+
+def save_students(students):
+    with open(FILE_NAME, "w") as file:
+        json.dump(students, file, indent=4)
+
+
+def add_student(students):
+    print("\n--- Add Student ---")
+    reg_no = input("Enter Register Number: ")
+
+    for student in students:
+        if student["reg_no"] == reg_no:
+            print("Student already exists!")
+            return
+
+    name = input("Enter Student Name: ")
+    department = input("Enter Department: ")
+    age = input("Enter Age: ")
+
+    student = {
+        "reg_no": reg_no,
+        "name": name,
+        "department": department,
+        "age": age
+    }
+
+    students.append(student)
+    save_students(students)
+    print("Student added successfully!")
+
+
+def display_students(students):
+    print("\n--- Student Records ---")
+
+    if not students:
+        print("No student records found.")
+        return
+
+    for student in students:
+        print("----------------------")
+        print("Register No:", student["reg_no"])
+        print("Name:", student["name"])
+        print("Department:", student["department"])
+        print("Age:", student["age"])
+
+
+def search_student(students):
+    reg_no = input("Enter Register Number to search: ")
+
+    for student in students:
+        if student["reg_no"] == reg_no:
+            print("\nStudent Found!")
+            print(student)
+            return
+
+    print("Student not found.")
+
+
+def update_student(students):
+    reg_no = input("Enter Register Number to update: ")
+
+    for student in students:
+        if student["reg_no"] == reg_no:
+            student["name"] = input("Enter New Name: ")
+            student["department"] = input("Enter New Department: ")
+            student["age"] = input("Enter New Age: ")
+
+            save_students(students)
+            print("Student details updated!")
+            return
+
+    print("Student not found.")
+
+
+def delete_student(students):
+    reg_no = input("Enter Register Number to delete: ")
+
+    for student in students:
+        if student["reg_no"] == reg_no:
+            students.remove(student)
+            save_students(students)
+            print("Student deleted successfully!")
+            return
+
+    print("Student not found.")
+
+
+def main():
+    students = load_students()
+
+    while True:
+        print("\n===== STUDENT MANAGEMENT SYSTEM =====")
+        print("1. Add Student")
+        print("2. Display Students")
+        print("3. Search Student")
+        print("4. Update Student")
+        print("5. Delete Student")
+        print("6. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            add_student(students)
+        elif choice == "2":
+            display_students(students)
+        elif choice == "3":
+            search_student(students)
+        elif choice == "4":
+            update_student(students)
+        elif choice == "5":
+            delete_student(students)
+        elif choice == "6":
+            print("Thank you for using the system!")
+            break
+        else:
+            print("Invalid choice. Try again.")
+
+
+if __name__ == "__main__":
+    main()
